@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <title>Netflix</title>
+</head>
+<body>
+    <main>
+        <header>
+            <h1>Quem está assistindo?</h1>
+            <button id="themeToggle" class="theme-toggle" type="button" aria-label="Alternar tema">
+                <span class="toggle-thumb"></span>
+            </button>
+        </header>
+        <section class="profiles" aria-label="Perfis de usuário">
+            <article class="profile">
+                <a href="catalogo/catalogo.html" class="perfil">
+                    <figure>
+                        <img src="./assets/perfil 1.png" alt="Perfil de Luan">
+                        <figcaption>Luan</figcaption>
+                    </figure>
+                </a>
+            </article>
+            <article class="profile">
+                <a href="catalogo/catalogo.html" class="perfil">
+                <figure>
+                    <img src="./assets/perfil 2.jpg" alt="Perfil de Leticia">
+                    <figcaption>Leticia</figcaption>
+                </figure>
+                </a>
+            </article>
+            <article class="profile">
+                <a href="catalogo/catalogo.html" class="perfil">
+                <figure>
+                    <img src="./assets/perfil 3.jpg" alt="Perfil de Rita">
+                    <figcaption>Rita</figcaption>
+                </figure>
+                </a>
+            </article>
+            <article class="profile">
+                <a href="catalogo/catalogo.html" class="perfil">
+                <figure>
+                    <img src="./assets/perfil 4.jpg" alt="Perfil de Marcos">
+                    <figcaption>Marcos</figcaption>
+                </figure>
+                </a>
+            </article>
+        </section>
+    </main>
+    <script src="theme.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const perfilLinks = document.querySelectorAll('.perfil');
+
+            perfilLinks.forEach(link => {
+                link.addEventListener('click', () => {
+                    const figure = link.querySelector('figure');
+                    const nome = figure?.querySelector('figcaption')?.textContent?.trim();
+                    const imagem = figure?.querySelector('img')?.src;
+
+                    if (nome) {
+                        localStorage.setItem('perfilAtivoNome', nome);
+                    }
+
+                    if (imagem) {
+                        localStorage.setItem('perfilAtivoImagem', imagem);
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>

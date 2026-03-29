@@ -1,0 +1,297 @@
+/* Variáveis de tema e cores usadas em todo o layout */
+:root {
+    color-scheme: dark;
+    /* Indica tema escuro ao navegador */
+    --background: radial-gradient(circle at top, rgba(229, 9, 20, 0.12), transparent 25%),
+        linear-gradient(180deg, #0b0b0b 0%, #121212 35%, #0b0b0b 100%);
+    --bg: #111;
+    /* Cor de fundo principal */
+    --bg-soft: #181818;
+    /* Fundo dos cards */
+    --surface: rgba(255, 255, 255, 0.08);
+    /* Cor da borda suave */
+    --text: #ffffff;
+    /* Cor principal do texto */
+    --text-muted: #e5e5e5;
+    /* Cor de texto secundário */
+
+    --shadow: 0 20px 60px rgba(0, 0, 0, 0.45);
+    /* Sombra dos cards */
+}
+
+:root[data-theme='light'] {
+    color-scheme: light;
+    --background: radial-gradient(circle at top, rgba(255, 255, 255, 0.45), transparent 30%),
+        linear-gradient(180deg, #f7f7f7 0%, #e6e6e6 35%, #f7f7f7 100%);
+    --bg: #f4f4f4;
+    --bg-soft: #ffffff;
+    --surface: rgba(0, 0, 0, 0.08);
+    --text: #111111;
+    --text-muted: #5d5d5d;
+    --shadow: 0 20px 60px rgba(0, 0, 0, 0.12);
+}
+
+/* Inclui padding e border no tamanho total dos elementos */
+* {
+    box-sizing: border-box;
+}
+
+/* Remove margens padrão e garante altura mínima para a página inteira */
+html,
+body {
+    margin: 0;
+    min-height: 100%;
+}
+
+body {
+    background: var(--background);
+    /* Fundo ajustável por tema */
+    color: var(--text);
+    /* Define a cor do texto */
+    font-family: "Helvetica Neue", Arial, sans-serif;
+    /* Fonte limpa e legível */
+    line-height: 1.5;
+    /* Espaçamento entre linhas confortável */
+}
+
+main {
+    min-height: 100vh;
+    /* Faz o main ocupar toda a altura da janela */
+    display: grid;
+    /* Permite centralizar o conteúdo */
+    place-items: center;
+    /* Centraliza vertical e horizontalmente */
+    padding: 40px 20px;
+    /* Espaçamento interno */
+}
+
+header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+    text-align: center;
+    /* Centraliza o título */
+    margin-bottom: 36px;
+    /* Espaço abaixo do cabeçalho */
+}
+
+.theme-toggle {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    width: 56px;
+    height: 32px;
+    padding: 4px;
+    border: 1px solid var(--surface);
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.08);
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    transition: background-color 0.25s ease, border-color 0.25s ease, transform 0.2s ease;
+    overflow: hidden;
+}
+
+.theme-toggle::before {
+    content: '🌙';
+    position: absolute;
+    left: 9px;
+    font-size: 0.95rem;
+    color: var(--text);
+    opacity: 0.95;
+    transition: transform 0.25s ease, opacity 0.25s ease, color 0.25s ease;
+}
+
+.theme-toggle:hover,
+.theme-toggle:focus-visible {
+    background: rgba(255, 255, 255, 0.14);
+    outline: none;
+    transform: translateY(-1px);
+}
+
+.theme-toggle .toggle-thumb {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: var(--text);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.22);
+    transition: transform 0.25s ease, background-color 0.25s ease;
+    position: relative;
+    z-index: 1;
+}
+
+:root[data-theme='light'] .theme-toggle {
+    background: rgba(255, 255, 255, 0.9);
+    border-color: rgba(0, 0, 0, 0.12);
+}
+
+:root[data-theme='light'] .theme-toggle::before {
+    content: '☀';
+    transform: translateX(-8px);
+    color: #ffb400;
+}
+
+:root[data-theme='light'] .theme-toggle .toggle-thumb {
+    transform: translateX(24px);
+}
+
+h1 {
+    margin: 0;
+    /* Remove margem padrão do título */
+    font-size: clamp(2.2rem, 4vw, 3.4rem);
+    /* Tamanho responsivo do texto */
+    letter-spacing: -0.05em;
+    /* Ajusta o espaçamento entre letras */
+    text-transform: uppercase;
+    /* Converte o texto para maiúsculas */
+}
+
+.profiles {
+    display: flex;
+    /* Mantém todos os perfis em linha */
+    flex-wrap: nowrap;
+    justify-content: center;
+    gap: 24px;
+    /* Espaçamento entre cards */
+    width: 100%;
+    /* Faz o container ocupar a largura disponível */
+    overflow-x: auto;
+    /* Permite rolagem horizontal em telas estreitas */
+    padding-bottom: 8px;
+}
+
+.profile {
+    background: var(--bg-soft);
+    /* Cor de fundo do card */
+    border: 1px solid var(--surface);
+    /* Borda sutil ao redor do card */
+    border-radius: 8px;
+    /* Cantos arredondados */
+    overflow: hidden;
+    /* Esconde o conteúdo que ultrapassa o card */
+    box-shadow: var(--shadow);
+    /* Sombra para profundidade */
+    transition: transform 0.24s ease, border-color 0.24s ease, box-shadow 0.24s ease;
+    /* Animações suaves */
+    flex: 0 0 220px;
+    width: 220px;
+    /* Largura fixa para manter a linha horizontal */
+    margin: 0;
+}
+
+.profile:focus-within {
+    transform: translateY(-4px);
+    /* Eleva o card quando vinculado a foco */
+    border-color: var(--accent);
+    /* Destaca a borda no foco */
+}
+
+.profile figure {
+    margin: 0;
+    /* Remove margem padrão do elemento figure */
+}
+
+img:hover {
+    border: 1px solid #ffffff;
+    /* Contorno branco ao passar o mouse */
+}
+
+.profile img {
+    display: block;
+    /* Remove espaço em linha ao redor da imagem */
+    width: 100%;
+    /* Faz a imagem ocupar toda a largura do card */
+    aspect-ratio: 1 / 1;
+    /* Tornar a imagem quadrada */
+    object-fit: cover;
+    /* Corta a imagem para preencher sem distorcer */
+}
+
+figcaption {
+    padding: 18px 16px;
+    /* Espaçamento interno da legenda */
+    text-align: center;
+    /* Centraliza o texto da legenda */
+    font-size: 1rem;
+    /* Tamanho do texto da legenda */
+    color: var(--text-muted);
+    /* Cor de texto secundário */
+}
+
+a.perfil {
+    display: block;
+    color: inherit;
+    text-decoration: none;
+}
+
+@media (max-width: 900px) {
+    main {
+        padding: 32px 18px;
+        /* Ajusta o espaçamento em tablets e telas pequenas */
+    }
+
+    .profiles {
+        width: min(100%, 620px);
+        /* Garante largura adequada em tablets */
+        gap: 20px;
+        /* Espaçamento confortável para telas menores */
+    }
+
+    .profile {
+        max-width: none;
+        /* Permite os cards crescerem com a largura disponível */
+    }
+}
+
+@media (max-width: 680px) {
+    h1 {
+        font-size: clamp(2rem, 7vw, 2.8rem);
+        /* Tamanho do título mais proporcional em telas médias */
+    }
+
+    .profiles {
+        width: 100%;
+    }
+}
+
+@media (max-width: 520px) {
+    body {
+        padding-top: 16px;
+        /* Ajusta o topo em telas pequenas */
+    }
+
+    main {
+        padding: 24px 12px;
+        /* Reduz o padding para smartphones */
+    }
+
+    .profiles {
+        gap: 16px;
+        /* Espaçamento menor em celulares */
+    }
+
+    .profile {
+        max-width: none;
+        /* Garante que o card ocupe a largura disponível */
+    }
+
+    figcaption {
+        font-size: 0.95rem;
+        /* Diminui levemente o texto na legenda */
+    }
+}
+
+@media (min-width: 1024px) {
+    main {
+        padding: 48px 24px;
+        /* Aumenta o espaçamento em desktops maiores */
+    }
+
+    .profiles {
+        width: 100%;
+        gap: 28px;
+        /* Espaçamento mais generoso em desktop */
+    }
+}
